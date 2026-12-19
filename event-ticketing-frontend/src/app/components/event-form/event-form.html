@@ -23,10 +23,7 @@
       <input matInput type="number" min="1" [(ngModel)]="price" name="price" required />
     </mat-form-field>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Location</mat-label>
-      <input matInput [(ngModel)]="location" name="location" maxlength="200" placeholder="e.g. WiZink Center, Madrid" />
-    </mat-form-field>
+    <app-location-picker [(location)]="location" [(latitude)]="latitude" [(longitude)]="longitude" />
 
     <mat-form-field appearance="outline">
       <mat-label>Ticket Capacity</mat-label>

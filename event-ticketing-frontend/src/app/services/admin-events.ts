@@ -14,6 +14,8 @@ export interface AdminEventResponse {
   organizerEmail: string;
   status: number;
   location: string;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 @Injectable({

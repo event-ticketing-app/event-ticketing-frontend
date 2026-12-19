@@ -1,0 +1,43 @@
+<div class="picker">
+  <div class="search-row">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+      <mat-label>Location</mat-label>
+      <input
+        matInput
+        [value]="location()"
+        (input)="onLocationInput($event)"
+        (keydown.enter)="onLocationEnter($event)"
+        maxlength="200"
+        placeholder="e.g. Movistar Arena, Madrid"
+      />
+    </mat-form-field>
+    <button type="button" class="search-btn" (click)="search()" [disabled]="searching()">
+      {{ searching() ? 'Searching...' : 'Find on map' }}
+    </button>
+  </div>
+
+  @if (results().length > 0) {
+    <ul class="results" role="listbox" aria-label="Places found">
+      @for (place of results(); track place.lat + place.lon) {
+        <li>
+          <button type="button" (click)="choose(place)">{{ place.display_name }}</button>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (searchError()) {
+    <p class="error">{{ searchError() }}</p>
+  }
+
+  <div #mapEl class="map" aria-label="Map to choose the exact location"></div>
+
+  <div class="footer">
+    @if (hasPin()) {
+      <span>Pin at {{ latitude() }}, {{ longitude() }}. Drag it to adjust.</span>
+      <button type="button" class="link-btn" (click)="clearPin()">Remove pin</button>
+    } @else {
+      <span>Search the venue or click on the map to drop the exact pin.</span>
+    }
+  </div>
+</div>

@@ -10,10 +10,11 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { FormsModule } from '@angular/forms';
 
 import { ImageUpload } from '../image-upload/image-upload';
+import { LocationPicker } from '../location-picker/location-picker';
 
 @Component({
   selector: 'app-edit-event',
-  imports: [MatFormFieldModule, MatInputModule, MatButtonModule, MatDatepickerModule, MatNativeDateModule, FormsModule, ImageUpload],
+  imports: [MatFormFieldModule, MatInputModule, MatButtonModule, MatDatepickerModule, MatNativeDateModule, FormsModule, ImageUpload, LocationPicker],
   templateUrl: './edit-event.html',
   styleUrl: './edit-event.css',
 })
@@ -33,6 +34,8 @@ export class EditEvent implements OnInit {
   imageUrl: string = '';
   ticketCapacity: number = 0;
   location: string = '';
+  latitude: number | null = null;
+  longitude: number | null = null;
   uploading = false;
 
   ngOnInit() {
@@ -46,6 +49,8 @@ export class EditEvent implements OnInit {
       this.imageUrl = response.imageUrl;
       this.ticketCapacity = response.ticketCapacity;
       this.location = response.location ?? '';
+      this.latitude = response.latitude ?? null;
+      this.longitude = response.longitude ?? null;
       this.cdr.detectChanges();
     });
   }
@@ -60,7 +65,9 @@ export class EditEvent implements OnInit {
       price: this.price,
       imageUrl: this.imageUrl,
       ticketCapacity: this.ticketCapacity,
-      location: this.location
+      location: this.location,
+      latitude: this.latitude,
+      longitude: this.longitude
     }).subscribe(() => {
       this.router.navigate(['/organizer-events']);
     });

@@ -173,7 +173,7 @@
                 <div class="min-w-0">
                   <p class="title text-c-on-surface truncate" [title]="ev.location">{{ ev.location || 'To be announced' }}</p>
                   @if (ev.location) {
-                    <a class="body-sm text-c-tertiary hover:underline" [href]="mapsLink(ev.location)" target="_blank" rel="noopener">Open in Maps</a>
+                    <a class="body-sm text-c-tertiary hover:underline" [href]="mapsLink(ev)" target="_blank" rel="noopener">Open in Maps</a>
                   } @else {
                     <p class="body-sm text-c-on-surface-variant">Venue not set yet</p>
                   }
@@ -201,7 +201,7 @@
                     </h3>
                     <p class="body-sm text-c-on-surface-variant mt-0.5">{{ ev.location }}</p>
                   </div>
-                  <a class="inline-flex items-center gap-1 text-c-tertiary label-md hover:underline" [href]="mapsLink(ev.location)" target="_blank" rel="noopener">
+                  <a class="inline-flex items-center gap-1 text-c-tertiary label-md hover:underline" [href]="mapsLink(ev)" target="_blank" rel="noopener">
                     <span>Open in Maps</span>
                     <mat-icon class="icon-14">open_in_new</mat-icon>
                   </a>

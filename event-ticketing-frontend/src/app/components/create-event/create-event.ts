@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { EventService } from '../../services/event';
 import { ImageUpload } from '../image-upload/image-upload';
+import { LocationPicker } from '../location-picker/location-picker';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -11,7 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-create-event',
-  imports: [MatDatepickerModule, MatNativeDateModule, MatFormFieldModule, MatInputModule, FormsModule, MatButtonModule, ImageUpload],
+  imports: [MatDatepickerModule, MatNativeDateModule, MatFormFieldModule, MatInputModule, FormsModule, MatButtonModule, ImageUpload, LocationPicker],
   templateUrl: './create-event.html',
   styleUrl: './create-event.css',
 })
@@ -25,6 +26,8 @@ export class CreateEvent {
   imageUrl: string = '';
   ticketCapacity: number = 0;
   location: string = '';
+  latitude: number | null = null;
+  longitude: number | null = null;
 
   uploading = false;
 
@@ -38,7 +41,9 @@ export class CreateEvent {
       price: this.price,
       imageUrl: this.imageUrl,
       ticketCapacity: this.ticketCapacity,
-      location: this.location
+      location: this.location,
+      latitude: this.latitude,
+      longitude: this.longitude
     }).subscribe(response => {
       this.router.navigate(['/organizer-events']);
     });

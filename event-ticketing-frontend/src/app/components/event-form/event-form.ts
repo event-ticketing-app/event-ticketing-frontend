@@ -9,10 +9,11 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { AdminEventResponse } from '../../services/admin-events';
 import { AdminUsersService, AdminUserResponse } from '../../services/admin-users';
 import { ImageUpload } from '../image-upload/image-upload';
+import { LocationPicker } from '../location-picker/location-picker';
 
 @Component({
   selector: 'app-event-form',
-  imports: [FormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule, MatDatepickerModule, MatNativeDateModule, ImageUpload],
+  imports: [FormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule, MatDatepickerModule, MatNativeDateModule, ImageUpload, LocationPicker],
   templateUrl: './event-form.html',
   styleUrl: './event-form.css',
 })
@@ -27,6 +28,8 @@ export class EventForm implements OnInit {
   price: number = 0;
   ticketCapacity: number = 0;
   location: string = '';
+  latitude: number | null = null;
+  longitude: number | null = null;
   imageUrl: string = '';
   organizerId: number = 0;
   uploading = false;
@@ -49,6 +52,8 @@ export class EventForm implements OnInit {
       this.price = this.event.price;
       this.ticketCapacity = this.event.ticketCapacity;
       this.location = this.event.location ?? '';
+      this.latitude = this.event.latitude ?? null;
+      this.longitude = this.event.longitude ?? null;
       this.imageUrl = this.event.imageUrl ?? '';
     }
   }
@@ -62,6 +67,8 @@ export class EventForm implements OnInit {
       price: this.price,
       ticketCapacity: this.ticketCapacity,
       location: this.location,
+      latitude: this.latitude,
+      longitude: this.longitude,
       imageUrl: this.imageUrl,
       organizerId: this.organizerId
     });

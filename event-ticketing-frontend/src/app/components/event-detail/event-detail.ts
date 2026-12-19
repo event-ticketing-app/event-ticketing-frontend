@@ -27,7 +27,7 @@ export class EventDetail implements OnInit {
   readonly busy = signal(false);
   readonly actionError = signal('');
 
-  /** Embedded Google Maps for the event's location (built once per load so the iframe doesn't reload). */
+  /** Embedded Google Maps for the event's pin or location text (built once per load so the iframe doesn't reload). */
   readonly mapEmbedUrl = signal<SafeResourceUrl | null>(null);
   readonly shareMessage = signal('');
   /** Set when the image URL fails to load, so the placeholder is shown instead. */
@@ -60,10 +60,11 @@ export class EventDetail implements OnInit {
     this.eventService.getEventById(id).subscribe({
       next: (response) => {
         this.event.set(response);
+        const query = this.mapQuery(response);
         this.mapEmbedUrl.set(
-          response.location
+          query
             ? this.sanitizer.bypassSecurityTrustResourceUrl(
-                `https://www.google.com/maps?q=${encodeURIComponent(response.location)}&output=embed`,
+                `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`,
               )
             : null,
         );
@@ -76,8 +77,14 @@ export class EventDetail implements OnInit {
     });
   }
 
-  mapsLink(location: string): string {
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
+  mapsLink(event: EventResponse): string {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.mapQuery(event))}`;
+  }
+
+  /** Exact pin chosen by the organizer when there is one; otherwise Google searches the venue text. */
+  private mapQuery(event: EventResponse): string {
+    if (event.latitude != null && event.longitude != null) return `${event.latitude},${event.longitude}`;
+    return event.location ?? '';
   }
 
   // ---------- Role logic ----------

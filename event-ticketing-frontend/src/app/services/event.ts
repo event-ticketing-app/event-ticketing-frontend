@@ -14,6 +14,8 @@ export interface EventResponse {
   status: number;
   organizerId: number;
   location: string;
+  latitude: number | null;
+  longitude: number | null;
   /** Reserved + purchased tickets. Spots left = ticketCapacity - ticketsSold. */
   ticketsSold: number;
 
@@ -26,6 +28,8 @@ export interface EventCreateRequest {
   imageUrl: string;
   ticketCapacity: number;
   location: string;
+  latitude: number | null;
+  longitude: number | null;
 
 }
 
